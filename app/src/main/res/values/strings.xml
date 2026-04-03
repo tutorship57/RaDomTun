@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">Kotlin-Project</string>
+    <string name="thank_you_text">Thank you for your donation!</string>
+</resources>
