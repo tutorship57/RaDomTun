@@ -30,41 +30,8 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             KotlinProjectTheme(darkTheme = true) {
-                // เรียกใช้ตัวคุมเส้นทางที่เราสร้างไว้ข้างบน
                 AppNavigation()
             }
         }
     }
 }
-//class MainActivity : ComponentActivity() {
-//    override fun onCreate(savedInstanceState: Bundle?) {
-//        super.onCreate(savedInstanceState)
-//        enableEdgeToEdge()
-//        setContent {
-//            KotlinProjectTheme(darkTheme = true) {
-//                val navController = rememberNavController()
-//                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-//                    Box(modifier = Modifier.padding(innerPadding)) {
-//
-//                        val viewModel: SplashViewModel = viewModel()
-//                        val isLoggedIn by viewModel.isUserLoggedIn.collectAsState()
-//                        if (isLoggedIn == null) {
-//
-//                            SplashScreen({}) // แสดงโลโก้ W-Fund
-//                        } else if (isLoggedIn == true) {
-//                            HomePage()   // หน้าหลัก (ถ้า Login แล้ว)
-//                        } else {
-//                            LoginRegisterScreen(onAuthSuccess = {
-//                                println("Auth Successful!")
-//                                viewModel.checkSession()
-//                            }) // หน้า Login
-//                        }
-//
-//
-//
-//                    }
-//                }
-//            }
-//        }
-//    }
-//}

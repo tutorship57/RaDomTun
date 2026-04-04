@@ -60,9 +60,6 @@ fun LoginRegisterScreen(
 
             Spacer(modifier = Modifier.height(32.dp))
 
-            // --- ช่องกรอกข้อมูล (Fields) ---
-
-            // แสดงช่อง Username เฉพาะตอน Register เท่านั้น (ใช้ Animation ช่วยให้ดูดี)
             AnimatedVisibility(visible = !uiState.isLoginMode) {
                 Column {
                     OutlinedTextField(
