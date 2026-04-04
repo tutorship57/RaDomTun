@@ -3,9 +3,15 @@ package com.example.kotlin_project.data.model
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
+@Serializable
 enum class CampaignStatus(val label:String) {
+    @SerialName("Ongoing") // ชื่อต้องตรงกับใน Database เป๊ะๆ
     ONGOING("Ongoing"),
+
+    @SerialName("Soon")
     SOON("Soon"),
+
+    @SerialName("Finished")
     FINISHED("Finished")
 }
 
@@ -16,7 +22,7 @@ data class Campaign(
     val image_url: String,
     val current_raised: Double,
     val goal_amount: Double,
-    val owner_id: String,
+    val user_id: String,
     val status : CampaignStatus
 ) {
     val progress: Float
@@ -30,7 +36,7 @@ data class CampaignWithOwner(
     val image_url: String,
     val current_raised: Double,
     val goal_amount: Double,
-    val owner_id: String,
+    val user_id: String,
     val status : CampaignStatus,
 
     val profiles: OwnerName

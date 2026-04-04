@@ -36,7 +36,6 @@ fun LoginRegisterScreen(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center
         ) {
-            // --- ส่วนหัวข้อ (Title) ---
             Text(
                 text = if (uiState.isLoginMode) "ยินดีต้อนรับกลับมา" else "สร้างบัญชีใหม่",
                 style = MaterialTheme.typography.headlineMedium,
@@ -103,8 +102,11 @@ fun LoginRegisterScreen(
 
             Button(
                 onClick = {
-                      onAuthSuccess()
-//                    viewModel.handleAuth(email, password, username)
+//                      onAuthSuccess()
+                    viewModel.handleAuth(email, password, username)
+                    if(viewModel.isLoginSuccess){
+                        onAuthSuccess()
+                    }
                           },
                 modifier = Modifier
                     .fillMaxWidth()

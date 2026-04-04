@@ -55,7 +55,7 @@ fun CampaignCardMain(
                     fontSize = 20.sp,
                     fontWeight = FontWeight.Bold
                 )
-                StatusTab(text = "Ongoing", selected = true)
+                StatusTab(campaign.status.label, selected = true)
             }
 
 
@@ -65,7 +65,7 @@ fun CampaignCardMain(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
-                    text = campaign.profiles.username,
+                    text = "Owner : ${campaign.profiles.username}",
                     color = Color(0xFF3B82F6),
                     fontSize = 14.sp
                 )
@@ -125,7 +125,7 @@ fun CampaignCardMain(
 
                 // ปุ่ม View Detail
                 Button(
-                    onClick = { onDetailClick },
+                    onClick = { onDetailClick() },
                     colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF4699C2)),
                     shape = RoundedCornerShape(12.dp),
                     modifier = Modifier.height(48.dp)

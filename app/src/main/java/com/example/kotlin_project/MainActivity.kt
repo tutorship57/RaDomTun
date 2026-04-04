@@ -15,12 +15,14 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.navigation.compose.rememberNavController
 import com.example.kotlin_project.ui.theme.KotlinProjectTheme
 import com.example.kotlin_project.ui.screen.auth.LoginRegisterScreen
 //import com.example.kotlin_project.ui.screen.home.HomeScreen
 import com.example.kotlin_project.ui.screen.splash.SplashScreen
 import com.example.kotlin_project.ui.screen.splash.SplashViewModel
 import com.example.kotlin_project.ui.screens.HomePage
+import com.example.kotlin_project.ui.navigation.AppNavigation
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -28,44 +30,41 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             KotlinProjectTheme(darkTheme = true) {
-                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    Box(modifier = Modifier.padding(innerPadding)) {
-
-                        val viewModel: SplashViewModel = viewModel()
-                        val isLoggedIn by viewModel.isUserLoggedIn.collectAsState()
-                        if (isLoggedIn == null) {
-
-                            SplashScreen({}) // แสดงโลโก้ W-Fund
-                        } else if (isLoggedIn == true) {
-                            HomePage()   // หน้าหลัก (ถ้า Login แล้ว)
-                        } else {
-                            LoginRegisterScreen(onAuthSuccess = {
-                                println("Auth Successful!")
-                                viewModel.checkSession()
-                            }) // หน้า Login
-                        }
-
-
-
-                    }
-                }
+                // เรียกใช้ตัวคุมเส้นทางที่เราสร้างไว้ข้างบน
+                AppNavigation()
             }
         }
     }
 }
-
-@Composable
-fun Greeting(name: String, modifier: Modifier = Modifier) {
-    Text(
-        text = "Hello $name!",
-        modifier = modifier
-    )
-}
-
-@Preview(showBackground = true)
-@Composable
-fun GreetingPreview() {
-    KotlinProjectTheme {
-        Greeting("Android")
-    }
-}
+//class MainActivity : ComponentActivity() {
+//    override fun onCreate(savedInstanceState: Bundle?) {
+//        super.onCreate(savedInstanceState)
+//        enableEdgeToEdge()
+//        setContent {
+//            KotlinProjectTheme(darkTheme = true) {
+//                val navController = rememberNavController()
+//                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
+//                    Box(modifier = Modifier.padding(innerPadding)) {
+//
+//                        val viewModel: SplashViewModel = viewModel()
+//                        val isLoggedIn by viewModel.isUserLoggedIn.collectAsState()
+//                        if (isLoggedIn == null) {
+//
+//                            SplashScreen({}) // แสดงโลโก้ W-Fund
+//                        } else if (isLoggedIn == true) {
+//                            HomePage()   // หน้าหลัก (ถ้า Login แล้ว)
+//                        } else {
+//                            LoginRegisterScreen(onAuthSuccess = {
+//                                println("Auth Successful!")
+//                                viewModel.checkSession()
+//                            }) // หน้า Login
+//                        }
+//
+//
+//
+//                    }
+//                }
+//            }
+//        }
+//    }
+//}

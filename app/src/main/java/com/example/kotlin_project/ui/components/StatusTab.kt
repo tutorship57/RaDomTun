@@ -25,6 +25,18 @@ fun StatusTab(
     selected: Boolean,
     onClick: () -> Unit = {}
 ){
+    fun colorSelected(): Color{
+        if (selected && (text == "Ongoing")) {
+            return Color(0xFF63D3B2)//Green
+        }
+        if (selected && (text == "Upcoming")) {
+            return Color(0xFF60A5FA)//Blue
+        }
+        if (selected && (text == "Finished")) {
+            return Color(0xFFEB4335)//Red
+        }
+        return Color(0xFF9CA3AF)
+    }
     val backgroundColor = if (selected) Color(0xFF334155) else Color.Transparent
     val contentColor = if (selected) Color.White else Color.Gray
     val borderColor = if (selected) Color.Transparent else Color.Gray
@@ -44,7 +56,7 @@ fun StatusTab(
             modifier = Modifier
                 .size(12.dp)                // กำหนดขนาดจุด
                 .clip(CircleShape)          // ตัดให้เป็นวงกลม
-                .background(Color(0xFF63D3B2)) // สีเขียวมิ้นต์ตามรูป
+                .background(colorSelected()) // สีเขียวมิ้นต์ตามรูป
         )
 
         // 📝 ส่วนที่เป็นข้อความ

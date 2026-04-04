@@ -17,7 +17,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 
 @Composable
-fun StatusTabBar(){
+fun StatusTabBar(
+){
     Row(
         modifier = Modifier.fillMaxWidth()
         ,

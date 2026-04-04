@@ -16,6 +16,7 @@ import kotlinx.serialization.json.buildJsonObject
 class AuthViewModel : ViewModel() {
     private val _uiState = MutableStateFlow(AuthState())
     val uiState = _uiState.asStateFlow()
+    var isLoginSuccess = false
 
     fun toggleMode() {
         _uiState.value = _uiState.value.copy(isLoginMode = !_uiState.value.isLoginMode)
@@ -29,7 +30,7 @@ class AuthViewModel : ViewModel() {
                 if (_uiState.value.isLoginMode) {
                     // Login Logic
                     authRepository.login(email,pass)
-
+                    isLoginSuccess = true
                 } else {
                     // Register Logic
                     authRepository.register(email, pass, username)

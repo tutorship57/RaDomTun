@@ -1,18 +1,25 @@
 package com.example.kotlin_project.data.repository
 
 import com.example.kotlin_project.data.model.Campaign
+import com.example.kotlin_project.data.model.CampaignWithOwner
 import com.example.kotlin_project.data.remote.SupabaseClient
 import io.github.jan.supabase.postgrest.postgrest
+import io.github.jan.supabase.postgrest.query.Columns
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.Dispatchers
 
 class CampaignRepository {
-    suspend fun getCampaigns(): List<Campaign> {
+    suspend fun getOngoingCampaigns(userId: String): List<CampaignWithOwner> {
         return withContext(Dispatchers.IO) {
-            // ดึงข้อมูลจากตารางชื่อ "campaigns"
             SupabaseClient.client.postgrest["campaigns"]
-                .select()
-                .decodeList<Campaign>()
+                .select( Columns.raw("""
+    *,
+    profiles (
+        username
+    )
+""".trimIndent())) {
+                }
+                .decodeList<CampaignWithOwner>()
         }
     }
 }

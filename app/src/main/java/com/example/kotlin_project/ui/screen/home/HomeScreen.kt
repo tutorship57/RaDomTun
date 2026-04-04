@@ -46,17 +46,21 @@ import androidx.compose.material3.R
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.navigation.NavController
 import com.example.kotlin_project.ui.components.CampaignCardMain
+import com.example.kotlin_project.ui.navigation.Screen
 import com.example.kotlin_project.ui.screen.home.HomeViewModel
 
 @Composable
-fun HomePage(viewModel: HomeViewModel = viewModel()){
+fun HomePage(navController: NavController, viewModel: HomeViewModel = viewModel()){
     val campaigns by viewModel.campaigns.collectAsState()
     val isLoading by viewModel.isLoading.collectAsState()
     val scrollState = rememberScrollState()
+    val uiState by viewModel.uiState.collectAsState()
     Scaffold(
         modifier = Modifier
             .fillMaxSize()
@@ -100,7 +104,7 @@ fun HomePage(viewModel: HomeViewModel = viewModel()){
                 .background(Color(0xFF1A1F26)) // สีกล่องแรก
                 .padding(16.dp)
             ) {
-                // เปลี่ยนจาก Box เป็น Column เพื่อให้ของข้างในเรียงลงมาข้างล่าง
+
                 Column(
                     verticalArrangement = Arrangement.spacedBy(12.dp) // เว้นระยะห่างระหว่างบรรทัด
                 ) {
@@ -183,7 +187,7 @@ fun HomePage(viewModel: HomeViewModel = viewModel()){
 
                         // ปุ่ม View Detail
                         Button(
-                            onClick = { /* TODO */ },
+                            onClick = {  navController.navigate(Screen.Detail.name) },
                             colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF4699C2)),
                             shape = RoundedCornerShape(12.dp),
                             modifier = Modifier.height(48.dp)
@@ -199,17 +203,23 @@ fun HomePage(viewModel: HomeViewModel = viewModel()){
             }
             Spacer(modifier = Modifier.height(10.dp)) // เพิ่มช่องว่างระหว่างกล่อง
             if (isLoading) {
-                // แสดงตัวโหลดถ้าข้อมูลยังมาไม่ถึง
                 CircularProgressIndicator(color = Color.White, modifier = Modifier.padding(20.dp))
             } else {
-                // --- เริ่มการ Loop ตรงนี้ ---
                 campaigns.forEach { campaign ->
                     CampaignCardMain(
                         campaign = campaign,
-                        onDetailClick = { /* ไปหน้า Detail */ }
+                        onDetailClick = { navController.navigate("${Screen.Detail.name}/${campaign.id}") }
                     )
                     Spacer(modifier = Modifier.height(16.dp))
                 }
+            }
+            if (uiState.errorMessage != null) {
+                Text(
+                    text = uiState.errorMessage!!,
+                    color = MaterialTheme.colorScheme.error,
+                    fontSize = 12.sp,
+                    modifier = Modifier.padding(top = 8.dp)
+                )
             }
 
         }
@@ -221,8 +231,8 @@ fun HomePage(viewModel: HomeViewModel = viewModel()){
     }
 }
 
-@Preview(showBackground = true)
-@Composable
-fun HomePagePreview(){
-    HomePage()
-}
+//@Preview(showBackground = true)
+//@Composable
+//fun HomePagePreview(){
+//    HomePage()
+//}

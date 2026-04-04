@@ -4,6 +4,7 @@ plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlin.compose)
+    alias(libs.plugins.kotlin.serialization)
 }
 
 android {
@@ -61,6 +62,7 @@ dependencies {
     implementation("com.composables:composeunstyled-primitives:1.49.6")
 
     // adds themes for native look and feel
+    implementation("androidx.navigation:navigation-compose:2.8.0")
     implementation("com.composables:composeunstyled-platformtheme:1.49.6")
     implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.8.0")
     implementation("io.github.jan-tennert.supabase:postgrest-kt:2.5.0")
