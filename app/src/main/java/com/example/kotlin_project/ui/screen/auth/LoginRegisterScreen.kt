@@ -23,12 +23,23 @@ fun LoginRegisterScreen(
 ) {
     // สังเกตการณ์ State จาก ViewModel
     val uiState by viewModel.uiState.collectAsState()
+    val isLoginSuccess by viewModel.isLoginSuccess.collectAsState()
 
     // State สำหรับเก็บค่าใน TextField (Local UI State)
     var email by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
     var username by remember { mutableStateOf("") }
 
+    LaunchedEffect(isLoginSuccess) {
+        if (isLoginSuccess) {
+            onAuthSuccess()
+        }
+    }
+
+    Surface(
+        modifier = Modifier.fillMaxSize(),
+        color = MaterialTheme.colorScheme.background // จะดึงสีจาก Theme ที่ตั้งไว้มาใช้
+    ) {
         Column(
             modifier = Modifier
                 .fillMaxSize()
@@ -102,12 +113,8 @@ fun LoginRegisterScreen(
 
             Button(
                 onClick = {
-//                      onAuthSuccess()
                     viewModel.handleAuth(email, password, username)
-                    if(viewModel.isLoginSuccess){
-                        onAuthSuccess()
-                    }
-                          },
+                },
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(50.dp),
@@ -137,5 +144,5 @@ fun LoginRegisterScreen(
                 )
             }
         }
-
+    }
 }

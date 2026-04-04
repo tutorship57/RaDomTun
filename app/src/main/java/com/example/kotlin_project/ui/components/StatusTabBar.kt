@@ -18,7 +18,10 @@ import androidx.compose.ui.unit.dp
 
 @Composable
 fun StatusTabBar(
+    selectedState:String,
+    onStatusSelected: (String) -> Unit
 ){
+    val statuses = listOf("Ongoing","Upcoming","Finished")
     Row(
         modifier = Modifier.fillMaxWidth()
         ,
@@ -26,27 +29,16 @@ fun StatusTabBar(
         ,
         horizontalArrangement = Arrangement.spacedBy(8.dp)
     ) {
-        // Column ที่ 1
-        Column(
-            modifier = Modifier.weight(1f)
-        ) {
-            StatusTab("Ongoing",selected = true, onClick = {})
-
-        }
-        // Column ที่ 2
-        Column(
-            modifier = Modifier.weight(1f)
-        ) {
-            StatusTab("Upcoming",selected = true, onClick = {})
-        }
-        // Column ที่ 3
-        Column(
-            modifier = Modifier.weight(1f)
-        ) {
-            StatusTab("Finished",selected = true, onClick = {})
+        statuses.forEach { status ->
+            Column(
+                modifier = Modifier.weight(1f)
+            ) {
+            StatusTab(
+                text = status,
+                selected = status == selectedState,
+                onClick = { onStatusSelected(status) }
+            )
+            }
         }
     }
-
-
-
 }

@@ -8,8 +8,8 @@ enum class CampaignStatus(val label:String) {
     @SerialName("Ongoing") // ชื่อต้องตรงกับใน Database เป๊ะๆ
     ONGOING("Ongoing"),
 
-    @SerialName("Soon")
-    SOON("Soon"),
+    @SerialName("Upcoming")
+    SOON("Upcoming"),
 
     @SerialName("Finished")
     FINISHED("Finished")

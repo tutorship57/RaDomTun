@@ -51,140 +51,7 @@ import com.example.kotlin_project.ui.components.TopBarWFund
 import com.example.kotlin_project.ui.navigation.Screen
 import com.example.kotlin_project.ui.theme.Background_color
 
-@Composable
-fun DetailScreen(navController: NavController){
-    val scrollState = rememberScrollState()
-    val dataInput by remember { mutableStateOf(0) }
-    val displayName by remember { mutableStateOf("") }
-    Scaffold(
-        modifier = Modifier
-            .fillMaxSize()
-        ,
-        topBar = {
-            TopBarWFund()
-        },
-        bottomBar = {
-            BottomNavBar()
-        }
-    ) { innerPadding ->
-        Column(
-            modifier = Modifier
-                .padding(innerPadding)
-                .fillMaxSize()
-                .background(Background_color)
-                .verticalScroll(scrollState)
-                .padding(16.dp),
-            horizontalAlignment = Alignment.CenterHorizontally
-        ) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.Start,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Row(
-                    modifier = Modifier.fillMaxWidth()
-                        .clickable {
-                            navController.popBackStack()
-                        },
-                    horizontalArrangement = Arrangement.Start,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Icon(
-                        imageVector = Icons.Default.KeyboardArrowLeft,
-                        contentDescription = "back to home page",
-                        tint = Color(0xFF67E8F9), // สีฟ้าสว่าง
-                        modifier = Modifier.size(32.dp)
-                    )
-                    Text(
-                        text = "Chuai Gu Duay",
-                        color = Color.White,
-                        fontSize = 20.sp,
-                        fontWeight = FontWeight.Bold
-                    )
-                }
 
-            }
-            Spacer(modifier = Modifier.height(10.dp)) // เพิ่มช่องว่างระหว่างกล่อง
-
-
-
-
-            AsyncImage(
-                model = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcThlI35IBhSxc9Lwgjw89_81C0cBxb0F7ODdQ&s", // ใส่ URL ของรูปตรงนี้ได้เลย
-                contentDescription = "คำอธิบายรูปภาพ",
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(200.dp)
-                    .clip(RoundedCornerShape(8.dp)),
-                contentScale = ContentScale.Crop // ตัดรูปให้เต็มกรอบเหมือนเดิม
-            )
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Text(
-                    text = "Chuai Gu Duay",
-                    color = Color.White,
-                    fontSize = 20.sp,
-                    fontWeight = FontWeight.Bold
-                )
-                StatusTab(text = "Ongoing", selected = true)
-            }
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Text(
-                    text = "Owner : MuKrajok Ngao",
-                    color = Color(0xFF3B82F6),
-                    fontSize = 14.sp
-                )
-            }
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(top = 12.dp),
-                horizontalArrangement = Arrangement.SpaceBetween
-            ) {
-                Text(text = "fundraising total", color = Color.Gray, fontSize = 14.sp)
-                Text(text = "200/500", color = Color.Gray, fontSize = 14.sp)
-            }
-            LinearProgressIndicator(
-                progress = {
-                    0.4f // 200/500 = 0.4
-                },
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(vertical = 4.dp)
-                    .height(12.dp)
-                    .clip(RoundedCornerShape(50.dp)),
-                color = Color(0xFF9D174D), // สีชมพูเข้มตามรูป
-                trackColor = Color(0xFF1F2937), // สีรางของ progress
-                strokeCap = ProgressIndicatorDefaults.LinearStrokeCap,
-            )
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(top = 8.dp),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Button(
-                    onClick = { navController.navigate(Screen.Payment.name) },
-                    colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF3FC54D)),
-                    shape = RoundedCornerShape(12.dp),
-                    modifier = Modifier.fillMaxWidth()
-                ) {
-                    Text(text = "donate now", color = Color.White, fontSize = 18.sp)
-                }
-            }
-
-        }
-
-    }
-}
 
 
 @Composable
@@ -199,15 +66,31 @@ fun DetailScreen(navController: NavController, viewModel: DetailViewModel) {
         topBar = { TopBarWFund() },
         bottomBar = { BottomNavBar() }
     ) { innerPadding ->
-        // 2. เช็คสถานะการโหลด
         if (campaign == null) {
             Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                 CircularProgressIndicator(color = Color(0xFF67E8F9))
             }
         } else {
-            // 3. ข้อมูลมาแล้ว (Smart Cast เป็น CampaignWithOwner เรียบร้อย)
-            val item = campaign!! // ใช้ชื่อ item สั้นๆ จะได้ไม่งง
-
+            val item = campaign!!
+            val status = item.status.label
+            val buttonText = when (status) {
+                "Ongoing" -> "donate now"
+                "Upcoming" -> "coming soon"
+                "Finished" -> "finish campaign"
+                else -> ""
+            }
+            val buttonColor = when (status){
+                "Ongoing" -> Color(0xFF3FC54D)
+                "Upcoming" -> Color.Gray
+                "Finished" -> Color.Gray
+                else -> Color.Transparent
+            }
+            val textButtonColor = when (status){
+                "Ongoing" -> Color.White
+                "Upcoming" -> Color.Black
+                "Finished" -> Color.Transparent
+                else -> Color.Transparent
+            }
             Column(
                 modifier = Modifier
                     .padding(innerPadding)
@@ -217,7 +100,6 @@ fun DetailScreen(navController: NavController, viewModel: DetailViewModel) {
                     .padding(16.dp),
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
-                // ส่วนของปุ่ม Back และ Title
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -231,7 +113,7 @@ fun DetailScreen(navController: NavController, viewModel: DetailViewModel) {
                         modifier = Modifier.size(32.dp)
                     )
                     Text(
-                        text = item.title, // ใช้ข้อมูลจาก DB
+                        text = item.title,
                         color = Color.White,
                         fontSize = 20.sp,
                         fontWeight = FontWeight.Bold
@@ -240,9 +122,8 @@ fun DetailScreen(navController: NavController, viewModel: DetailViewModel) {
 
                 Spacer(modifier = Modifier.height(10.dp))
 
-                // รูปภาพแคมเปญ
                 AsyncImage(
-                    model = item.image_url, // ใช้ข้อมูลจาก DB
+                    model = item.image_url,
                     contentDescription = null,
                     modifier = Modifier
                         .fillMaxWidth()
@@ -251,7 +132,6 @@ fun DetailScreen(navController: NavController, viewModel: DetailViewModel) {
                     contentScale = ContentScale.Crop
                 )
 
-                // บรรทัด Title และ Status
                 Row(
                     modifier = Modifier.fillMaxWidth().padding(top = 12.dp),
                     horizontalArrangement = Arrangement.SpaceBetween,
@@ -290,7 +170,7 @@ fun DetailScreen(navController: NavController, viewModel: DetailViewModel) {
 
                 // Progress Bar
                 LinearProgressIndicator(
-                    progress = { item.progress }, // ใช้คำนวณจาก Model ที่เราทำไว้
+                    progress = { item.progress },
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(vertical = 4.dp)
@@ -302,21 +182,27 @@ fun DetailScreen(navController: NavController, viewModel: DetailViewModel) {
                 )
 
                 // ปุ่ม Donate
+                if(status != "Finished"){
                 Row(modifier = Modifier.fillMaxWidth().padding(top = 16.dp)) {
                     Button(
-                        onClick = { navController.navigate(Screen.Payment.name) },
-                        colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF3FC54D)),
+                        onClick = {
+                            if (status != "Upcoming") {
+                                navController.navigate(Screen.Payment.name)
+                            }
+                                  },
+                        enabled = status != "Upcoming",
+                        colors = ButtonDefaults.buttonColors(containerColor = buttonColor),
                         shape = RoundedCornerShape(12.dp),
                         modifier = Modifier.fillMaxWidth().height(50.dp)
                     ) {
-                        Text(text = "donate now", color = Color.White, fontSize = 18.sp)
+                        Text(text = buttonText, color = textButtonColor, fontSize = 18.sp)
                     }
+                }
                 }
             }
         }
     }
 }
-
 //@Preview(showBackground = true)
 //@Composable
 //fun DetailScreenPreview(){

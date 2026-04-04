@@ -80,9 +80,9 @@ fun AppNavigation() {
             DetailScreen(navController = navController, viewModel = viewModel)
         }
 
-        composable(Screen.Detail.name) {
-            DetailScreen(navController = navController)
-        }
+//        composable(Screen.Detail.name) {
+//            DetailScreen(navController = navController)
+//        }
 
         composable(Screen.Payment.name) {
             QrPaymentPage(navController = navController)

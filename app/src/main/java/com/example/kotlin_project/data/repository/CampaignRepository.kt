@@ -9,17 +9,13 @@ import kotlinx.coroutines.withContext
 import kotlinx.coroutines.Dispatchers
 
 class CampaignRepository {
-    suspend fun getOngoingCampaigns(userId: String): List<CampaignWithOwner> {
-        return withContext(Dispatchers.IO) {
-            SupabaseClient.client.postgrest["campaigns"]
-                .select( Columns.raw("""
-    *,
-    profiles (
-        username
-    )
-""".trimIndent())) {
+    suspend fun getCampaignsByStatus(status: String): List<CampaignWithOwner> {
+        return  SupabaseClient.client.postgrest["campaigns"]
+            .select(columns = Columns.raw("*, profiles(username)")) {
+                filter {
+                    eq("status", status)
                 }
-                .decodeList<CampaignWithOwner>()
-        }
+            }
+            .decodeList<CampaignWithOwner>()
     }
 }

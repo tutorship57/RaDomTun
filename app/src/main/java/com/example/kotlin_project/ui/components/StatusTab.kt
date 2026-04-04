@@ -62,7 +62,7 @@ fun StatusTab(
         // 📝 ส่วนที่เป็นข้อความ
         Text(
             text = text,
-            color = Color.White,
+            color = colorSelected(),
             fontSize = 14.sp,
             fontWeight = FontWeight.Bold
         )

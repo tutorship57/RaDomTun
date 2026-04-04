@@ -35,6 +35,22 @@ fun CampaignCardMain(
     campaign: CampaignWithOwner,
     onDetailClick: () -> Unit
 ){
+    val status = campaign.status.label
+    val buttonText = when (status) {
+        "Ongoing" -> "view detail"
+        "Upcoming" -> "view detail"
+        "Finished" -> "view detail"
+        else -> ""
+    }
+
+    val fundingText  = when (status) {
+        "Finished" -> "Max"
+        else -> "${campaign.current_raised.toInt()} / ${campaign.goal_amount.toInt()}"
+    }
+    val fundingTextColor = when (status){
+        "Finished" -> Color(0xFF9D174D)
+        else -> Color.Gray
+    }
     Box(modifier = Modifier
         .fillMaxWidth()
         .clip(RoundedCornerShape(12.dp))
@@ -88,13 +104,19 @@ fun CampaignCardMain(
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
                 Text(text = "fundraising total", color = Color.Gray, fontSize = 14.sp)
-                Text(text = "${campaign.current_raised.toInt()} / ${campaign.goal_amount.toInt()}", color = Color.Gray, fontSize = 14.sp)
+                Text(
+                    text = fundingText,
+                    color = fundingTextColor,
+                    fontSize = 14.sp
+                )
             }
             LinearProgressIndicator(
                 progress = {
+
                     if (campaign.goal_amount > 0) {
                         (campaign.current_raised / campaign.goal_amount).toFloat()
-                    } else {
+                    }
+                    else {
                         0f
                     }
                 },
@@ -130,7 +152,7 @@ fun CampaignCardMain(
                     shape = RoundedCornerShape(12.dp),
                     modifier = Modifier.height(48.dp)
                 ) {
-                    Text(text = "view detail", color = Color.White, fontSize = 18.sp)
+                    Text(buttonText, color = Color.White, fontSize = 18.sp)
                 }
             }
 
